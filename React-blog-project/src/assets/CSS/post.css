@@ -1,0 +1,121 @@
+/* ===== FLEX CONTAINER ===== */
+.flexbox-container {
+    display: flex;
+    margin-top: 30px;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    /* modern spacing */
+}
+
+.flexbox-container.wrap {
+    flex-wrap: wrap;
+}
+
+/* ===== POST CARD ===== */
+.post-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 15%;
+    min-width: 220px;
+    /* responsive safeguard */
+    padding: 20px;
+    border-radius: 12px;
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.post-card:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    background-color: #ffffff;
+}
+
+/* Remove manual margins (handled by gap) */
+.post-card:nth-child(5),
+.post-card:nth-child(10) {
+    margin-right: 0;
+}
+
+/* ===== CARD CONTENT ===== */
+.card-title {
+    margin-bottom: 15px !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    color: #333;
+}
+
+.card-img {
+    display: block;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+}
+
+/* ===== DETAIL VIEW ===== */
+.detail-container {
+    width: 80%;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.post-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.post-category {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #666;
+}
+
+.post-desc {
+    margin-bottom: 30px;
+    line-height: 1.7;
+    color: #444;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .post-card {
+        width: 30%;
+    }
+}
+
+@media (max-width: 768px) {
+    .post-card {
+        width: 45%;
+    }
+
+    .detail-container {
+        width: 90%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .post-card {
+        width: 100%;
+    }
+
+    .post-title {
+        font-size: 1.4rem;
+    }
+}
